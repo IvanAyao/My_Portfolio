@@ -344,9 +344,6 @@
   /* ---------------- White at the top, blending to black as you scroll ---------------- */
   function initScrollFade() {
     const root = document.documentElement;
-    const forcedDark = root.dataset.theme === "dark";
-    const systemDark = !root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches;
-    if (forcedDark || systemDark) return; // already dark: nothing to fade
     const anchor = $(".p-stage") || $(".hero") || $(".p-hero") || $(".page-hero") || $("main > section, #app > section");
     if (!anchor) return;
     const L = { bg: [255, 255, 255, 1], ink: [14, 13, 12, 1], muted: [107, 104, 98, 1], line: [14, 13, 12, 0.12], plate: [241, 239, 235, 1] };

@@ -13,12 +13,13 @@
 @property --plate { syntax: "<color>"; inherits: true; initial-value: #f1efeb; }
 
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0e0d0c);
-  --ink: light-dark(#0e0d0c, #f3f1ed);
-  --muted: light-dark(#6b6862, #a19d96);
-  --line: light-dark(rgba(14, 13, 12, .12), rgba(243, 241, 237, .14));
-  --plate: light-dark(#f1efeb, #1a1917);
+  /* Always starts white; effects.js blends these to black as you scroll (same in light and dark mode). */
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #0e0d0c;
+  --muted: #6b6862;
+  --line: rgba(14, 13, 12, .12);
+  --plate: #f1efeb;
   --inv-bg: #0e0d0c;
   --inv-ink: #f3f1ed;
   --inv-muted: #a19d96;
@@ -29,9 +30,9 @@
   --ease: cubic-bezier(.2, .7, .1, 1);
   --head-h: 64px;
 }
-:root[data-theme="light"] { color-scheme: light; }
+
 /* The page starts white and the script blends these colours to black as you scroll past the top section. */
-:root[data-theme="dark"] { color-scheme: dark; }
+
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
