@@ -444,7 +444,6 @@ body.leaving { opacity: 0; transition: opacity .3s ease; }
   .menu-btn { display: block; }
   .hero-top { grid-template-columns: minmax(0, 1fr); }
   .hero-side { max-width: 46ch; padding-bottom: 0; }
-  .reel { aspect-ratio: 4 / 3; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec-head, .intro, .p-text, .legal { grid-template-columns: minmax(0, 1fr); }
   .sec-head .row-end { grid-column: 1; }
@@ -586,20 +585,19 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 .next .display { transition: transform .6s var(--ease); }
 .next:hover .display { transform: translateX(12px); }
 
-/* Hero reel: starts as a smaller framed box, grows to full size on hover (or as you scroll to it on touch screens) */
+/* Hero reel: a small framed box that grows edge to edge as you scroll down (effects.js sets --ix, --iy, --ir, --rz) */
 .reel {
-  --ix: 19%; --iy: 15%; --ir: 10px;
+  --ix: 22%; --iy: 16%; --ir: 12px; --rz: 1.12;
+  margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr));
+  aspect-ratio: 16 / 8.6;
   background: transparent;
   clip-path: inset(var(--iy) var(--ix) round var(--ir));
-  transition: --ix 1s var(--ease), --iy 1s var(--ease), --ir 1s var(--ease);
 }
-.reel.grow, .reel:focus-visible, .reel:focus-within { --ix: 0%; --iy: 0%; --ir: 0px; }
-@media (hover: hover) { .reel:hover { --ix: 0%; --iy: 0%; --ir: 0px; } }
+.reel .reel-inner { scale: var(--rz); }
 .reel .reel-ui { left: calc(var(--ix) + 16px); right: calc(var(--ix) + 16px); bottom: calc(var(--iy) + 16px); }
 .reel .reel-bar { left: var(--ix); right: var(--ix); bottom: var(--iy); }
-.reel .reel-cap .reel-count { transition: opacity .4s; }
-@media (max-width: 900px) { .reel { --ix: 7%; --iy: 9%; } }
-@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; clip-path: none; } }
+@media (max-width: 900px) { .reel { --ix: 10%; --iy: 10%; aspect-ratio: 4 / 3.4; } }
+@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; margin-left: 0; margin-right: 0; } }
 
 /* Reel nav + slider buttons pop on hover */
 .reel-nav button:hover { background: var(--ink); color: var(--bg); }

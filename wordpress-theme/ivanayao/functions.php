@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IVANAYAO_VERSION', '1.4.0' );
+define( 'IVANAYAO_VERSION', '1.5.0' );
 
 require get_template_directory() . '/inc/helpers.php';
 require get_template_directory() . '/inc/content-types.php';

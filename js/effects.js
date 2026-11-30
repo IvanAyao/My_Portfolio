@@ -78,12 +78,30 @@
 
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(reel);
 
-    // Touch screens can't hover: the frame grows once you start scrolling it up the screen.
-    if (!matchMedia("(hover: hover)").matches) {
-      let q = false;
-      const check = () => { q = false; reel.classList.toggle("grow", reel.getBoundingClientRect().top < innerHeight * 0.3); };
-      addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true });
-      check();
+    // Grow with the scroll: small framed box at the top of the page, edge to edge once it reaches the top.
+    if (!reduce) {
+      const cs = getComputedStyle(reel);
+      let q = false, last = -1;
+      const start = () => ({ ix: parseFloat(cs.getPropertyValue("--ix")) || 0, iy: parseFloat(cs.getPropertyValue("--iy")) || 0 });
+      reel.style.removeProperty("--ix");
+      let base = start();
+      const grow = () => {
+        q = false;
+        const top = reel.getBoundingClientRect().top + scrollY;
+        // Spread over about a screen of scrolling; full size by the time the frame reaches the top.
+        const range = Math.max(top, innerHeight * 0.9);
+        const t = clamp(scrollY / range, 0, 1);
+        const e = t * t * (3 - 2 * t);
+        if (Math.abs(e - last) < 0.001 && e !== 0 && e !== 1) return;
+        last = e;
+        reel.style.setProperty("--ix", (base.ix * (1 - e)).toFixed(3) + "%");
+        reel.style.setProperty("--iy", (base.iy * (1 - e)).toFixed(3) + "%");
+        reel.style.setProperty("--ir", (12 * (1 - e)).toFixed(2) + "px");
+        reel.style.setProperty("--rz", (1.12 - 0.12 * e).toFixed(4));
+      };
+      addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(grow); } }, { passive: true });
+      addEventListener("resize", () => { ["--ix", "--iy", "--ir", "--rz"].forEach((p) => reel.style.removeProperty(p)); base = start(); last = -1; grow(); });
+      grow();
     }
   }
 
