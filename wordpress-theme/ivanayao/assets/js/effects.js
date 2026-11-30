@@ -341,7 +341,28 @@
     });
   }
 
+  /* ---------------- White → black as dark sections come into view ---------------- */
+  function initDarkScroll() {
+    const regions = [...$$("[data-dark]"), ...$$(".site-foot")];
+    if (!regions.length) return;
+    const root = document.documentElement;
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const vh = innerHeight;
+      const dark = regions.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < vh * 0.55 && r.bottom > vh * 0.45;
+      });
+      root.classList.toggle("is-dark", dark);
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    addEventListener("resize", check);
+    check();
+  }
+
   function boot() {
+    initDarkScroll();
     splitWords();
     initRoll();
     $$("[data-reel]").forEach(initReel);

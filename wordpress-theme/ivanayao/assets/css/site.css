@@ -5,6 +5,13 @@
    TYPE Inter Tight throughout, 500 for statements with tight tracking, 400 for text
    LAYOUT laptop: headline across the top, reel full width beneath, meta strip; phone: stacked, reel inside first screen */
 
+/* Registered colours so the page can fade between white and black as you scroll */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #0e0d0c; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #6b6862; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(14, 13, 12, .12); }
+@property --plate { syntax: "<color>"; inherits: true; initial-value: #f1efeb; }
+
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #0e0d0c);
@@ -23,6 +30,9 @@
   --head-h: 64px;
 }
 :root[data-theme="light"] { color-scheme: light; }
+:root { transition: --bg .9s var(--ease), --ink .9s var(--ease), --muted .9s var(--ease), --line .9s var(--ease), --plate .9s var(--ease); }
+/* Scrolled into a dark section: the whole page turns black */
+:root.is-dark { --bg: #0e0d0c; --ink: #f3f1ed; --muted: #a19d96; --line: rgba(243, 241, 237, .16); --plate: #1a1917; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }

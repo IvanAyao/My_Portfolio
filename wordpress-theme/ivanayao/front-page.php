@@ -75,7 +75,7 @@ $ivanayao_pad    = function ( $n ) { return str_pad( (string) $n, 2, '0', STR_PA
 	<?php ivanayao_services_list(); ?>
 </section>
 
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Selected work', 'ivanayao' ), __( 'Websites for teams that wanted to be noticed.', 'ivanayao' ) ); ?>
 	<div class="slider" data-slider>
 		<div class="slider-track" data-cursor="<?php esc_attr_e( 'Drag', 'ivanayao' ); ?>">
@@ -94,7 +94,7 @@ $ivanayao_pad    = function ( $n ) { return str_pad( (string) $n, 2, '0', STR_PA
 </section>
 
 <?php if ( $ivanayao_play ) : ?>
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Illustration', 'ivanayao' ), __( 'Drawing is how I think.', 'ivanayao' ), '<a class="arrow-link u" href="' . esc_url( ivanayao_work_url( 'illustration' ) ) . '">' . esc_html__( 'All illustration', 'ivanayao' ) . ' ' . ivanayao_arrow() . '</a>' ); ?>
 	<div class="play">
 		<?php foreach ( array_slice( $ivanayao_play, 0, 3 ) as $p ) : $ivanayao_img = $p['gallery'] ? $p['gallery'][0] : $p['cover']; ?>
@@ -107,7 +107,7 @@ $ivanayao_pad    = function ( $n ) { return str_pad( (string) $n, 2, '0', STR_PA
 </section>
 <?php endif; ?>
 
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Clients & projects', 'ivanayao' ), __( 'Every project, at a glance.', 'ivanayao' ) ); ?>
 	<div class="clients">
 		<?php foreach ( $ivanayao_all as $p ) : ?>

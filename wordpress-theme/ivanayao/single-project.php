@@ -107,7 +107,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php if ( $nxt ) : ?>
-		<section class="band">
+		<section class="band" data-dark>
 			<a class="next hover-zoom" href="<?php echo esc_url( $nxt['link'] ); ?>" data-cursor="<?php esc_attr_e( 'Next case', 'ivanayao' ); ?>">
 				<div>
 					<p class="label"><?php esc_html_e( 'Next case study', 'ivanayao' ); ?></p>

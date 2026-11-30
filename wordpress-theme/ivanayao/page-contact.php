@@ -65,7 +65,7 @@ $ivanayao_content = trim( get_the_content() );
 </section>
 
 <?php if ( ivanayao_faqs() ) : ?>
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Questions', 'ivanayao' ), __( 'Questions, answered.', 'ivanayao' ) ); ?>
 	<?php ivanayao_faq_list(); ?>
 </section>

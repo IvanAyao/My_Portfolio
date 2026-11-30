@@ -235,7 +235,7 @@
           </div>
         </section>
 
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head">
             <p class="label">Selected work</p>
             <h2 class="statement">Websites for teams that wanted to be noticed.</h2>
@@ -256,7 +256,7 @@
           </div>
         </section>
 
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head">
             <p class="label">Illustration</p>
             <h2 class="statement">Drawing is how I think.</h2>
@@ -271,7 +271,7 @@
           </div>
         </section>
 
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head">
             <p class="label">Clients &amp; projects</p>
             <h2 class="statement">Every project, at a glance.</h2>
@@ -366,7 +366,7 @@
         ${texts.length ? `<section class="band">${texts.map(([h, t]) => `<div class="p-text"><p class="label">${h}</p><p>${esc(t)}</p></div>`).join("")}</section>` : ""}
         ${gallery.length ? `<section class="band"><div class="p-gallery">${gallery.map((g, i) => `<div class="media ${i === 0 || (gallery.length % 2 === 0 && i === gallery.length - 1 && gallery.length > 4) ? "wide" : ""}"><img src="${esc(g)}" alt="${esc(titleCase(p.title))} artwork ${i + 1}" loading="lazy"></div>`).join("")}</div></section>` : ""}
         ${p.quote ? `<section class="band"><blockquote class="p-quote">“${esc(p.quote)}”</blockquote>${p.quoteBy ? `<p class="label" style="margin-top:16px">${esc(p.quoteBy)}</p>` : ""}</section>` : ""}
-        <section class="band">
+        <section class="band" data-dark>
           <a class="next hover-zoom" href="project.html?slug=${next.slug}" data-cursor="Next case">
             <div><p class="label">Next case study</p><h2 class="display">${esc(titleCase(next.title))}</h2><p class="muted" style="margin:16px 0 0;max-width:40ch">${esc(next.excerpt)}</p></div>
             <div class="media r-45" data-parallax="8"><img src="${esc(next.cover)}" alt="" loading="lazy"></div>
@@ -399,14 +399,14 @@
           <div class="sec-head"><p class="label">Services</p><h2 class="statement">Four ways I can help.</h2></div>
           <div class="svc-list">${SERVICES.map((s) => `<a class="svc" href="work.html?service=${s.id}"><span class="name">${esc(s.name)}</span><span class="line">${esc(s.line)}</span><p>${esc(s.text)}</p><span class="count">${plural(inService(s.id).length)} ${ar}</span></a>`).join("")}</div>
         </section>
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head"><p class="label">Capabilities</p><h2 class="statement">What you get, start to finish.</h2></div>
           <div class="caps">
             <ul>${caps.slice(0, 5).map((c) => `<li>${c}</li>`).join("")}</ul>
             <ul>${caps.slice(5).map((c) => `<li>${c}</li>`).join("")}</ul>
           </div>
         </section>
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head"><p class="label">Questions</p><h2 class="statement">Questions, answered.</h2></div>
           ${faqHTML()}
         </section>`;
@@ -444,7 +444,7 @@
             </form>
           </div>
         </section>
-        <section class="band">
+        <section class="band" data-dark>
           <div class="sec-head"><p class="label">Questions</p><h2 class="statement">Questions, answered.</h2></div>
           ${faqHTML()}
         </section>`;

@@ -59,7 +59,7 @@ $ivanayao_first = strtok( ivanayao_opt( 'name' ), ' ' );
 	<?php ivanayao_services_list( false ); ?>
 </section>
 
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Capabilities', 'ivanayao' ), __( 'What you get, start to finish.', 'ivanayao' ) ); ?>
 	<div class="caps">
 		<ul><?php foreach ( array_slice( $ivanayao_caps, 0, 5 ) as $c ) { echo '<li>' . esc_html( $c ) . '</li>'; } ?></ul>
@@ -68,7 +68,7 @@ $ivanayao_first = strtok( ivanayao_opt( 'name' ), ' ' );
 </section>
 
 <?php if ( ivanayao_faqs() ) : ?>
-<section class="band">
+<section class="band" data-dark>
 	<?php ivanayao_sec_head( __( 'Questions', 'ivanayao' ), __( 'Questions, answered.', 'ivanayao' ) ); ?>
 	<?php ivanayao_faq_list(); ?>
 </section>
