@@ -78,7 +78,7 @@
 
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(reel);
 
-    // Grow with the scroll: small framed box at the top of the page, edge to edge once it reaches the top.
+    // Grow with the scroll: small framed box at the top of the page, full size (within the margins) once it reaches the top.
     if (!reduce) {
       const cs = getComputedStyle(reel);
       let q = false, last = -1;
