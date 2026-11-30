@@ -77,6 +77,14 @@
     link?.addEventListener("dragstart", (e) => e.preventDefault());
 
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(reel);
+
+    // Touch screens can't hover: the frame grows once you start scrolling it up the screen.
+    if (!matchMedia("(hover: hover)").matches) {
+      let q = false;
+      const check = () => { q = false; reel.classList.toggle("grow", reel.getBoundingClientRect().top < innerHeight * 0.3); };
+      addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(check); } }, { passive: true });
+      check();
+    }
   }
 
   /* ---------------- Draggable slider ---------------- */
