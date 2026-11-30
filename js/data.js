@@ -14,12 +14,15 @@
       if (!r.ok) throw new Error(`content/${name}.json: ${r.status}`);
       return r.json();
     });
+  // Image paths: "/assets/x.jpg" would point outside the site on GitHub Pages
+  // (it lives under /My_Portfolio/), so make them relative.
+  const fixPath = (v) => (typeof v === "string" && /^\/assets\//.test(v) ? v.slice(1) : v);
   // Drop empty optional values so the page only shows what's filled in.
   const clean = (o) => {
     const out = {};
     for (const [k, v] of Object.entries(o || {})) {
       if (v === "" || v == null || (Array.isArray(v) && !v.filter(Boolean).length)) continue;
-      out[k] = Array.isArray(v) ? v.filter(Boolean) : v;
+      out[k] = Array.isArray(v) ? v.filter(Boolean).map((x) => (x && typeof x === "object" ? clean(x) : fixPath(x))) : fixPath(v);
     }
     return out;
   };
