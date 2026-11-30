@@ -78,7 +78,7 @@
 
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; }).observe(reel);
 
-    // Grow with the scroll: small framed box at the top of the page, full size (within the margins) once it reaches the top.
+    // Grow with the scroll: small framed box at the top of the page, edge to edge once it reaches the top.
     if (!reduce) {
       const cs = getComputedStyle(reel);
       let q = false, last = -1;
@@ -406,7 +406,5 @@
     initMagnetic();
     initPreview();
   }
-  // Wait for the page to be built (the static site renders after its content files load).
-  const ready = () => (window.CONTENT_READY ? window.CONTENT_READY.then(() => requestAnimationFrame(boot), () => {}) : boot());
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ready) : ready();
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
 }

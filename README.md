@@ -6,7 +6,7 @@ A plain static site (HTML, CSS, vanilla JS). No build step.
 ```
 python -m http.server 5173
 ```
-Then open http://localhost:5173. (Opening `index.html` directly won’t load the content files.)
+Then open http://localhost:5173. You can also open `index.html` directly in a browser.
 
 ## Files
 | File | What it is |
@@ -18,35 +18,21 @@ Then open http://localhost:5173. (Opening `index.html` directly won’t load the
 | `insights.html`, `article.html?slug=…` | Journal list and article template |
 | `contact.html` | Contact details, enquiry form (opens a pre-filled email), FAQ |
 | `privacy.html`, `terms.html`, `404.html` | Legal pages and not-found page |
-| `js/data.js` | Loads the content files in `content/` |
-| `content/*.json` | **All content** (edit with Pages CMS, see below) |
-| `.pages.yml` | Pages CMS form setup |
+| `js/data.js` | **All content**: name, email, headline, reel frames, services, projects, articles, FAQs |
 | `js/main.js` | Header, menu, footer, page renderers, small interactions |
 | `css/style.css` | All styles; colours and font are CSS variables at the top |
 
-## Editing content (CMS)
-All text and images live in `content/*.json`. The easiest way to edit them is **Pages CMS** (free, no server):
+## Common edits
+- **Name, email, phone, headline, intro:** edit `SITE` in `js/data.js`.
+- **Social links:** `SITE.socials` still points at the LinkedIn / Instagram / X home pages — swap in your profile URLs.
+- **Home reel:** 16:9 images in `assets/hero/`, listed in `SITE.reel`.
+- **Add a project:** create `assets/projects/<slug>/` with `cover.jpg` (3:4), optional `full.jpg` (full-page screenshot) and gallery images, then add an entry to `PROJECTS` with a `service` id from `SERVICES`. Optional fields: `url`, `overview`, `challenge`, `approach`, `outcome`, `credits`, `quote`, `quoteBy` — they only show when set.
+- **Journal images** are still `picsum.photos` placeholders.
 
-1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Install the Pages CMS GitHub app when asked, and give it access to this repository.
-3. Open **IvanAyao/My_Portfolio** (branch `main`). You'll see:
-   - **Site settings**: name, contact details, logo, home headline and text, social links, home slider slides
-   - **Projects**: add, edit, reorder or delete projects, with cover, screenshot and gallery images
-   - **Services**, **Journal** and **FAQs**
-4. Upload images straight from the forms (they go into `assets/`). Click **Save**: each save is a commit,
-   and GitHub Pages republishes the site in about a minute.
+## WordPress theme
+`wordpress-theme/ivanayao/` is the same design as a WordPress theme. Projects are a custom post type with their own fields,
+and site details live in Appearance → Customize → Portfolio settings. On first activation it adds the services, the 14 projects
+and the Home / About / Contact / Journal pages. See `wordpress-theme/ivanayao/readme.txt` for details.
 
-The forms are defined in `.pages.yml`. If you add a new service, also add its ID to the "Service" options
-under Projects in `.pages.yml` so projects can be assigned to it.
-
-| File | What it holds |
-|---|---|
-| `content/settings.json` | Name, role, contact, logo, home headline/text/intro, social links, home slider |
-| `content/projects.json` | Every project, in display order |
-| `content/services.json` | Service groups (projects link to them by `id`) |
-| `content/journal.json` | Journal posts |
-| `content/faqs.json` | Questions and answers |
-
-You can also edit these files directly on GitHub. The site needs a web server to load them,
-so to preview locally run `python -m http.server 5173` instead of opening `index.html` directly.
-
+To install it, zip the `ivanayao` folder (or download the zip from the latest release / PR), then go to
+Appearance → Themes → Add New Theme → Upload Theme.

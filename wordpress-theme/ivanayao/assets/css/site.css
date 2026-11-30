@@ -585,24 +585,19 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 .next .display { transition: transform .6s var(--ease); }
 .next:hover .display { transform: translateX(12px); }
 
-/* Hero reel: a small framed box that grows to the page margins as you scroll down (effects.js sets --ix, --iy, --ir, --rz) */
+/* Hero reel: a small framed box that grows edge to edge as you scroll down (effects.js sets --ix, --iy, --ir, --rz) */
 .reel {
   --ix: 22%; --iy: 16%; --ir: 12px; --rz: 1.12;
+  margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr));
   aspect-ratio: 16 / 8.6;
   background: transparent;
-  clip-path: inset(calc(var(--iy) * .3) var(--ix) calc(var(--iy) * 1.7) round var(--ir));
+  clip-path: inset(var(--iy) var(--ix) round var(--ir));
 }
 .reel .reel-inner { scale: var(--rz); }
-.reel .reel-ui { left: calc(var(--ix) + 16px); right: calc(var(--ix) + 16px); bottom: calc(var(--iy) * 1.7 + 16px); }
-.reel .reel-bar { left: var(--ix); right: var(--ix); bottom: calc(var(--iy) * 1.7); }
+.reel .reel-ui { left: calc(var(--ix) + 16px); right: calc(var(--ix) + 16px); bottom: calc(var(--iy) + 16px); }
+.reel .reel-bar { left: var(--ix); right: var(--ix); bottom: var(--iy); }
 @media (max-width: 900px) { .reel { --ix: 10%; --iy: 10%; aspect-ratio: 4 / 3.4; } }
-@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; } }
-
-/* Hero text left-aligned above the reel */
-.hero-top { grid-template-columns: minmax(0, 1fr); justify-items: start; text-align: left; gap: 22px; padding-bottom: clamp(16px, 2vw, 28px); }
-.hero-top .display { max-width: 15ch; }
-.hero-side { justify-items: start; max-width: 46ch; padding-bottom: 0; }
-.hero-side p { font-size: clamp(16px, 1.3vw, 18px); }
+@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; margin-left: 0; margin-right: 0; } }
 
 /* Reel nav + slider buttons pop on hover */
 .reel-nav button:hover { background: var(--ink); color: var(--bg); }
@@ -614,4 +609,4 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 .reel-cap { min-width: 0; overflow: hidden; }
 .reel-cap [data-reel-title] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .reel-nav { flex: none; }
-@media (max-width: 600px) { .reel .reel-ui { left: calc(var(--ix) + 10px); right: calc(var(--ix) + 10px); bottom: calc(var(--iy) * 1.7 + 10px); gap: 8px; } .reel-cap { font-size: 13px; padding: 6px 12px; min-height: 36px; } .reel-nav button { width: 36px; height: 36px; } }
+@media (max-width: 600px) { .reel .reel-ui { left: calc(var(--ix) + 10px); right: calc(var(--ix) + 10px); bottom: calc(var(--iy) + 10px); gap: 8px; } .reel-cap { font-size: 13px; padding: 6px 12px; min-height: 36px; } .reel-nav button { width: 36px; height: 36px; } }
