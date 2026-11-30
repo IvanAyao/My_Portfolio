@@ -585,10 +585,9 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 .next .display { transition: transform .6s var(--ease); }
 .next:hover .display { transform: translateX(12px); }
 
-/* Hero reel: a small framed box that grows edge to edge as you scroll down (effects.js sets --ix, --iy, --ir, --rz) */
+/* Hero reel: a small framed box that grows to the page margins as you scroll down (effects.js sets --ix, --iy, --ir, --rz) */
 .reel {
   --ix: 22%; --iy: 16%; --ir: 12px; --rz: 1.12;
-  margin-left: calc(-1 * var(--gl)); margin-right: calc(-1 * var(--gr));
   aspect-ratio: 16 / 8.6;
   background: transparent;
   clip-path: inset(var(--iy) var(--ix) round var(--ir));
@@ -597,7 +596,7 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 .reel .reel-ui { left: calc(var(--ix) + 16px); right: calc(var(--ix) + 16px); bottom: calc(var(--iy) + 16px); }
 .reel .reel-bar { left: var(--ix); right: var(--ix); bottom: var(--iy); }
 @media (max-width: 900px) { .reel { --ix: 10%; --iy: 10%; aspect-ratio: 4 / 3.4; } }
-@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; margin-left: 0; margin-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; } }
 
 /* Reel nav + slider buttons pop on hover */
 .reel-nav button:hover { background: var(--ink); color: var(--bg); }
