@@ -341,28 +341,39 @@
     });
   }
 
-  /* ---------------- White → black as dark sections come into view ---------------- */
-  function initDarkScroll() {
-    const regions = [...$$("[data-dark]"), ...$$(".site-foot")];
-    if (!regions.length) return;
+  /* ---------------- White at the top, blending to black as you scroll ---------------- */
+  function initScrollFade() {
     const root = document.documentElement;
-    let queued = false;
-    const check = () => {
+    const forcedDark = root.dataset.theme === "dark";
+    const systemDark = !root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches;
+    if (forcedDark || systemDark) return; // already dark: nothing to fade
+    const anchor = $(".p-stage") || $(".hero") || $(".p-hero") || $(".page-hero") || $("main > section, #app > section");
+    if (!anchor) return;
+    const L = { bg: [255, 255, 255, 1], ink: [14, 13, 12, 1], muted: [107, 104, 98, 1], line: [14, 13, 12, 0.12], plate: [241, 239, 235, 1] };
+    const D = { bg: [14, 13, 12, 1], ink: [243, 241, 237, 1], muted: [161, 157, 150, 1], line: [243, 241, 237, 0.16], plate: [26, 25, 23, 1] };
+    const mix = (a, b, t) => `rgba(${a.slice(0, 3).map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")},${(a[3] + (b[3] - a[3]) * t).toFixed(3)})`;
+    const ease = (t) => t * t * (3 - 2 * t);
+    let last = -1, queued = false;
+    const frame = () => {
       queued = false;
       const vh = innerHeight;
-      const dark = regions.some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top < vh * 0.55 && r.bottom > vh * 0.45;
-      });
-      root.classList.toggle("is-dark", dark);
+      const bottom = anchor.getBoundingClientRect().bottom + scrollY; // top section's bottom edge on the page
+      // Pure white at the top; the blend starts as that edge nears the bottom of the screen
+      // (never before you've scrolled a little) and finishes 60% of a screen later.
+      const start = Math.max(bottom - vh * 0.85, 60);
+      const t = ease(clamp((scrollY - start) / (vh * 0.6), 0, 1));
+      if (Math.abs(t - last) < 0.002) return;
+      last = t;
+      for (const k in L) root.style.setProperty("--" + k, mix(L[k], D[k], t));
+      root.classList.toggle("is-dark", t > 0.5);
     };
-    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
-    addEventListener("resize", check);
-    check();
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener("resize", frame);
+    frame();
   }
 
   function boot() {
-    initDarkScroll();
+    initScrollFade();
     splitWords();
     initRoll();
     $$("[data-reel]").forEach(initReel);
