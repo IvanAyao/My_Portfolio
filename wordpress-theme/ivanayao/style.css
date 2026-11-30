@@ -1,0 +1,16 @@
+/*
+Theme Name: Ivan Ayao Portfolio
+Theme URI: https://github.com/IvanAyao/My_Portfolio
+Author: Ivan Ayao
+Description: A minimal studio-style portfolio theme: big sentence-case statements, a project reel, services, filterable case studies, journal and contact. Projects are a custom post type with their own fields; site details live in Appearance → Customize → Portfolio settings. On activation the theme adds the sample projects, services and pages.
+Version: 1.1.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ivanayao
+Tags: portfolio, one-column, custom-menu, featured-images, threaded-comments
+*/
+
+/* The theme's styles live in assets/css/site.css. */
