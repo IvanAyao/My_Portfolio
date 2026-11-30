@@ -406,5 +406,7 @@
     initMagnetic();
     initPreview();
   }
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", boot) : boot();
+  // Wait for the page to be built (the static site renders after its content files load).
+  const ready = () => (window.CONTENT_READY ? window.CONTENT_READY.then(() => requestAnimationFrame(boot), () => {}) : boot());
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ready) : ready();
 }

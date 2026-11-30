@@ -1,0 +1,26 @@
+[
+  {
+    "id": "product",
+    "name": "Product & UI/UX",
+    "line": "Make the complex feel obvious.",
+    "text": "Wireframes, flows and interfaces for platforms people actually need to use — remittance, public programs, knowledge hubs."
+  },
+  {
+    "id": "web",
+    "name": "Websites",
+    "line": "First impressions, built to convert.",
+    "text": "Landing pages and marketing sites with a clear structure, a strong look and a straight path from attention to action."
+  },
+  {
+    "id": "illustration",
+    "name": "Illustration & Characters",
+    "line": "Give your brand a cast worth remembering.",
+    "text": "Characters, game art, avatars and isometric scenes that add personality where stock imagery can’t."
+  },
+  {
+    "id": "print",
+    "name": "Print & Identity",
+    "line": "Make it real enough to hold.",
+    "text": "Logos, brochures, flyers, business cards and event collateral that carry the brand off the screen."
+  }
+]

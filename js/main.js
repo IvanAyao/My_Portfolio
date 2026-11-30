@@ -3,7 +3,7 @@
    Shared chrome (header, menu, footer), page renderers, small interactions.
    All content comes from js/data.js.
    ========================================================================== */
-{
+function ivanayaoSite() {
   const S = window.SITE;
   const PROJECTS = window.PROJECTS;
   const SERVICES = window.SERVICES;
@@ -115,12 +115,8 @@
       ${opts.excerpt ? `<p class="ex">${esc(p.excerpt)}</p>` : ""}
     </a>`;
 
-  // Titles are stored in capitals; show them as proper names, keeping real acronyms.
-  const ACRONYMS = new Set(["DAP", "COE", "PSP", "PEF", "ABC", "MD", "MGRP", "&"]);
-  const SPECIAL = { INNOVATIONSCH: "InnovationsCH" };
-  function titleCase(t) {
-    return String(t).split(" ").map((w) => SPECIAL[w] || (ACRONYMS.has(w) ? w : w[0] + w.slice(1).toLowerCase())).join(" ");
-  }
+  // Titles are stored exactly as they should appear.
+  const titleCase = (t) => String(t);
 
   const faqHTML = () => `<div class="faq">${window.FAQS.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>`;
 
@@ -175,20 +171,18 @@
       const reel = S.reel.map((r) => ({ ...r, p: PROJECTS.find((p) => p.slug === r.slug) })).filter((r) => r.p);
       const featured = PROJECTS.filter((p) => p.full);
       const ratios = ["r-45", "r-23", "r-11"];
-      const playPicks = [
-        ["illustration", "assets/projects/illustration/p12.jpg", "r-32"],
-        ["kooki-kochi", "assets/projects/kooki-kochi/p03.jpg", "r-32"],
-        ["game-art", "assets/projects/game-art/p06.jpg", "r-32"],
-      ];
+      // Illustration section: the first three illustration projects, showing their first gallery image.
+      const playPicks = inService("illustration").slice(0, 3).map((p) => [p.slug, (p.gallery && p.gallery[0]) || p.cover, "r-32"]);
       app.innerHTML = `
         <section class="hero wrap">
           <div class="hero-top">
             <h1 class="display rise" data-drift=".12">${esc(S.headline)}</h1>
             <div class="hero-side rise" style="--d:.15s">
-              <p>${esc(S.name)} is a ${esc(S.role.toLowerCase().replace("ui/ux", "UI/UX"))} in the ${esc(S.location)}, making websites, illustration and brand work for teams that want to stand out.</p>
+              <p>${esc(S.heroText)}</p>
               <a class="arrow-link u" href="work.html">See the work ${ar}</a>
             </div>
           </div>
+          ${reel.length ? `
           <div class="reel rise" style="--d:.25s" data-reel tabindex="0" aria-roledescription="carousel" aria-label="Featured projects">
             <div class="reel-inner">
               ${reel.map((r, i) => `<figure class="reel-slide" data-title="${esc(titleCase(r.p.title))} · ${esc(r.p.tag)}" data-href="project.html?slug=${esc(r.slug)}"><img src="${esc(r.src)}" alt="${esc(titleCase(r.p.title))}" draggable="false" ${i ? 'loading="lazy"' : ""}></figure>`).join("")}
@@ -200,6 +194,7 @@
             </div>
             <div class="reel-bar"><i></i></div>
           </div>
+          ` : ""}
           <div class="facts">
             <div><b>${PROJECTS.length} selected projects</b><span>Web, product, illustration, print</span></div>
             <div><b>Fintech to faith</b><span>Government, NGOs, education, retail</span></div>
@@ -354,10 +349,7 @@
           <div class="p-info">
             <p class="about">${esc(p.about)}</p>
             <dl class="p-meta">
-              <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-              <div><dt>Discipline</dt><dd>${esc(p.category)}</dd></div>
-              <div><dt>Sector</dt><dd>${esc(p.tag)}</dd></div>
-              <div><dt>Tools</dt><dd>${esc(p.tools)}</dd></div>
+              ${[["Role", p.role], ["Discipline", p.category], ["Sector", p.tag], ["Tools", p.tools]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}
               ${p.credits ? `<div><dt>Credits</dt><dd>${p.credits.map(esc).join("<br>")}</dd></div>` : ""}
               ${p.url ? `<a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Visit website ↗</a>` : ""}
             </dl>
@@ -376,7 +368,7 @@
 
     studio() {
       const caps = ["Client coordination", "Wireframing", "UI & UX design", "Graphic & icon design", "Illustration", "Character design", "Logo & avatar design", "Print layout", "Developer handoff", "Website maintenance"];
-      const minis = ["udial-remit", "illustration", "destiny-church"].map((s) => PROJECTS.find((p) => p.slug === s));
+      const minis = PROJECTS.slice(0, 3);
       app.innerHTML = `
         <section class="page-hero wrap">
           <div class="about-hero">
@@ -519,3 +511,4 @@
   initCursor();
   initTransitions();
 }
+(window.CONTENT_READY || Promise.resolve()).then(ivanayaoSite);

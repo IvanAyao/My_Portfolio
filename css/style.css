@@ -598,10 +598,10 @@ a:hover > .roll > span + span, button:hover > .roll > span + span, .chip:hover .
 @media (max-width: 900px) { .reel { --ix: 10%; --iy: 10%; aspect-ratio: 4 / 3.4; } }
 @media (prefers-reduced-motion: reduce) { .reel { --ix: 0%; --iy: 0%; --ir: 0px; --rz: 1; clip-path: none; } }
 
-/* Hero text centred above the reel */
-.hero-top { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 22px; padding-bottom: clamp(16px, 2vw, 28px); }
+/* Hero text right-aligned above the reel */
+.hero-top { grid-template-columns: minmax(0, 1fr); justify-items: end; text-align: right; gap: 22px; padding-bottom: clamp(16px, 2vw, 28px); }
 .hero-top .display { max-width: 15ch; }
-.hero-side { justify-items: center; max-width: 46ch; padding-bottom: 0; }
+.hero-side { justify-items: end; max-width: 46ch; padding-bottom: 0; }
 .hero-side p { font-size: clamp(16px, 1.3vw, 18px); }
 
 /* Reel nav + slider buttons pop on hover */
